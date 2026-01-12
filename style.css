@@ -1,0 +1,217 @@
+/* --- Japanese Zen & Streetwear Theme --- */
+:root {
+    --bg-paper: #f9f7f2;        /* Warna kertas washi */
+    --ink-black: #1a1a1a;       /* Warna tinta hitam */
+    --japan-red: #bc002d;       /* Warna merah ikonik */
+    --gray-stone: #e0deda;      /* Warna batu zen */
+    --text-dark: #2d2d2d;
+}
+
+/* --- Global Styles --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Noto Sans JP', 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: var(--bg-paper);
+    color: var(--text-dark);
+    background-image: radial-gradient(var(--gray-stone) 1px, transparent 1px);
+    background-size: 20px 20px; /* Tekstur titik halus di background */
+}
+
+/* --- Navigation --- */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    background: #fff;
+    border-bottom: 4px solid var(--ink-black);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: var(--ink-black);
+    position: relative;
+}
+
+.logo::after {
+    font-size: 0.6rem;
+    position: absolute;
+    bottom: -12px;
+    left: 0;
+    letter-spacing: 2px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li { margin-left: 35px; }
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--ink-black);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+nav ul li a:hover, nav ul li a.active {
+    color: var(--japan-red);
+    border-bottom: 2px solid var(--japan-red);
+}
+
+/* --- Hero Section (Home) --- */
+.hero-section {
+    height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(rgba(249, 247, 242, 0.8), rgba(249, 247, 242, 0.8)),
+                url('https://images.unsplash.com/photo-1524413840049-1d3d6660e60d?q=80&w=1470&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content h1 {
+    font-size: 5rem;
+    font-weight: 900;
+    color: var(--ink-black);
+    line-height: 0.9;
+    margin-bottom: 20px;
+    border-left: 15px solid var(--japan-red);
+    padding-left: 20px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 45px;
+    background: var(--ink-black);
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: var(--japan-red);
+    transform: skewX(-10deg); /* Efek miring bergaya anime */
+}
+
+/* --- Product Cards --- */
+.container { padding: 80px 10%; }
+
+.produk-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.card {
+    background: #fff;
+    border: 1px solid var(--gray-stone);
+    padding: 10px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.card::before {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 0.8rem;
+    color: var(--gray-stone);
+    writing-mode: vertical-rl;
+}
+
+.card:hover {
+    box-shadow: 15px 15px 0px var(--japan-red);
+    transform: translate(-5px, -5px);
+}
+
+.card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    filter: sepia(20%);
+}
+
+.card h3 {
+    margin: 15px 0 5px;
+    font-size: 1.4rem;
+    text-transform: uppercase;
+}
+
+.card p {
+    color: var(--japan-red);
+    font-weight: 900;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+.buy-btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--ink-black);
+    color: var(--ink-black);
+    text-align: center;
+    text-decoration: none;
+    font-weight: 800;
+    transition: 0.3s;
+}
+
+.buy-btn:hover {
+    background: var(--ink-black);
+    color: #fff;
+}
+
+/* --- About Section --- */
+.about-card {
+    background: #fff;
+    padding: 60px;
+    border: 8px double var(--ink-black);
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.wa-btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 40px;
+    background: #25d366;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+/* --- Floating WhatsApp --- */
+.wa-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--japan-red);
+    color: white;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 24px;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); /* Bentuk Hexagon */
+}
